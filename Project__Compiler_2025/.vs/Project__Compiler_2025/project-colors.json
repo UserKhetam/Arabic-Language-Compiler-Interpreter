@@ -1,0 +1,16 @@
+{
+  "Version": 1,
+  "ProjectMap": {
+    "fbf92099-7524-408a-86d1-0d17b85e8482": {
+      "ProjectGuid": "fbf92099-7524-408a-86d1-0d17b85e8482",
+      "DisplayName": "Project__Compiler_2025",
+      "ColorIndex": 0
+    },
+    "249ad2dc-e2ea-48c3-8f00-2edf3e15ad3a": {
+      "ProjectGuid": "249ad2dc-e2ea-48c3-8f00-2edf3e15ad3a",
+      "DisplayName": "MyCompiler",
+      "ColorIndex": 1
+    }
+  },
+  "NextColorIndex": 2
+}

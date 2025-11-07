@@ -1,0 +1,15 @@
+﻿  stdafx.cpp
+  dllmain.cpp
+  Source.cpp
+k:\project_all\project__compiler_2025\mycompiler\source.cpp(1): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "stdafx.h"' to your source?
+  MyCompiler.cpp
+k:\project_all\project__compiler_2025\mycompiler\mycompiler.cpp(3): warning C4627: '#include <vector>': skipped when looking for precompiled header use
+          Add directive to 'stdafx.h' or rebuild precompiled header
+k:\project_all\project__compiler_2025\mycompiler\mycompiler.cpp(4): warning C4627: '#include <string>': skipped when looking for precompiled header use
+          Add directive to 'stdafx.h' or rebuild precompiled header
+k:\project_all\project__compiler_2025\mycompiler\mycompiler.cpp(5): warning C4627: '#include <sstream>': skipped when looking for precompiled header use
+          Add directive to 'stdafx.h' or rebuild precompiled header
+k:\project_all\project__compiler_2025\mycompiler\mycompiler.cpp(6): warning C4627: '#include <cctype>': skipped when looking for precompiled header use
+          Add directive to 'stdafx.h' or rebuild precompiled header
+k:\project_all\project__compiler_2025\mycompiler\mycompiler.cpp(75): fatal error C1010: unexpected end of file while looking for precompiled header. Did you forget to add '#include "stdafx.h"' to your source?
+  Generating Code...

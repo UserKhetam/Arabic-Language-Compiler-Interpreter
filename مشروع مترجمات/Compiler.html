@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محلل اللغة العربية (Compiler Stages)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* GitHub Dark */
+            color: #c9d1d9;
+        }
+        .stage-box {
+            background-color: #161b22; /* Slightly Lighter Dark */
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap; /* للحفاظ على تنسيق الشجرة */
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        /* Style for the active tab/stage */
+        .tab.active {
+            background-color: #238636;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto p-4 md:p-8">
+        <h1 class="text-3xl font-bold mb-6 text-center text-emerald-400">مراحل المترجم (Compiler Pipeline)</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- الجزء الأيمن: إدخال الكود -->
+            <div class="lg:col-span-1">
+                <div class="bg-gray-800 p-4 rounded-xl shadow-lg h-full">
+                    <label for="codeInput" class="block text-lg font-semibold mb-3">1. كود البرنامج العربي:</label>
+                    <textarea id="codeInput" class="w-full stage-box bg-gray-900 border-gray-700 focus:border-emerald-500 focus:ring-emerald-500 text-sm h-64 md:h-96"
+                        placeholder="أدخل هنا كود لغتك العربية (مثال: برنامج اختباري ; ...)"
+                    >برنامج اختباري ؛
+متغير
+    س : صحيح ؛
+ثابت
+    الحد_الأقصى = 100 ؛
+{
+    س = 5 ؛
+    اذا (س > 3) فان
+        اطبع (الحد_الأقصى) ؛
+}
+.</textarea>
+                    <button onclick="runCompiler()"
+                            class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-md">
+                        تنفيذ مراحل التحليل
+                    </button>
+                    <div id="semanticResult" class="mt-4 p-3 font-semibold rounded-lg text-center" style="display:none;">
+                        <!-- يتم عرض نتيجة التحليل الدلالي هنا -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجزء الأيسر: نتائج التحليل (Stages) -->
+            <div class="lg:col-span-2">
+                <div class="bg-gray-800 p-4 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-semibold mb-4">2. مخرجات مراحل التحليل:</h2>
+
+                    <!-- التبويبات (Tabs) -->
+                    <div class="flex border-b border-gray-700 mb-4">
+                        <button id="tabLexer" onclick="showStage('lexer')"
+                                class="tab p-3 rounded-t-lg transition duration-150 bg-gray-700 hover:bg-gray-600 text-gray-300 ml-2 active">
+                            التحليل اللغوي (Tokens)
+                        </button>
+                        <button id="tabParser" onclick="showStage('parser')"
+                                class="tab p-3 rounded-t-lg transition duration-150 bg-gray-700 hover:bg-gray-600 text-gray-300 ml-2">
+                            التحليل النحوي (Parse Tree)
+                        </button>
+                        <button id="tabSemantic" onclick="showStage('semantic')"
+                                class="tab p-3 rounded-t-lg transition duration-150 bg-gray-700 hover:bg-gray-600 text-gray-300">
+                            التحليل الدلالي (Result)
+                        </button>
+                    </div>
+
+                    <!-- محتوى التبويبات -->
+                    <div id="stageLexer" class="stage-content stage-box">
+                        <p class="text-gray-500">النتيجة ستظهر هنا بعد التنفيذ.</p>
+                    </div>
+                    <div id="stageParser" class="stage-content stage-box hidden">
+                        <p class="text-gray-500">النتيجة ستظهر هنا بعد التنفيذ.</p>
+                    </div>
+                    <div id="stageSemantic" class="stage-content stage-box hidden">
+                        <p class="text-gray-500">ملخص التحليل الدلالي يظهر أيضاً في مربع النتيجة الرئيسي.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تعريف التوكنات والكلمات المفتاحية للمحاكاة
+        const KEYWORDS = ['برنامج', 'متغير', 'ثابت', 'اذا', 'فان', 'اطبع', 'صحيح'];
+        const SYMBOLS = {
+            '؛': 'SEMICOLON',
+            ';': 'SEMICOLON',
+            ':': 'COLON',
+            '=': 'EQUALS',
+            '(': 'L_PAREN',
+            ')': 'R_PAREN',
+            '{': 'L_CURLY_BRACE',
+            '}': 'R_CURLY_BRACE',
+            '.': 'DOT',
+            '>': 'GT'
+        };
+
+        // ----------------------------------------------------------------------
+        // وظيفة التحليل اللغوي (Lexical Analysis Simulation)
+        // ----------------------------------------------------------------------
+        function runLexer(code) {
+            const tokens = [];
+            let column = 0;
+            let line = 1;
+            
+            // تقسيم الكود إلى توكنات باستخدام المسافات والرموز المحددة
+            const regex = new RegExp(`(\\b|\\s|${Object.keys(SYMBOLS).map(s => `\\${s}`).join('|')})`, 'g');
+            const parts = code.split(regex).filter(p => p.trim() !== '');
+
+            for (const part of parts) {
+                const text = part.trim();
+                if (text === '') continue;
+
+                let type = 'ID';
+                
+                // 1. مطابقة الرموز
+                if (SYMBOLS[text]) {
+                    type = SYMBOLS[text];
+                }
+                // 2. مطابقة الكلمات المفتاحية
+                else if (KEYWORDS.includes(text)) {
+                    type = text.toUpperCase();
+                } 
+                // 3. مطابقة الأرقام
+                else if (!isNaN(text) && text !== '') {
+                    type = 'INTEGER';
+                }
+                // 4. مطابقة المعرفات (ID) - يتم افتراض أن كل ما تبقى هو ID
+                else {
+                    type = 'ID';
+                }
+
+                tokens.push({ line, column, type, text });
+
+                // تحديث السطر والعمود
+                if (text.includes('\n')) {
+                    line++;
+                    column = 0;
+                } else {
+                    column += text.length;
+                }
+            }
+            return tokens;
+        }
+
+        // ----------------------------------------------------------------------
+        // وظيفة التحليل النحوي (Parse Tree Simulation)
+        // ----------------------------------------------------------------------
+        function runParser(tokens) {
+            if (tokens.length === 0) return "(program <EOF>)";
+
+            // محاكاة شجرة الإعراب: بناء بنية هرمية بسيطة
+            let tree = "(program\n";
+            let indent = "    ";
+
+            // محاكاة قواعد مثل program, declarations, block
+            tree += indent + "(declarations\n";
+            let in_block = false;
+
+            tokens.forEach(token => {
+                if (token.type === 'L_CURLY_BRACE') {
+                    in_block = true;
+                    tree += indent + ")\n"; // إنهاء decls
+                    tree += indent + "(block\n";
+                }
+                if (token.type === 'R_CURLY_BRACE') {
+                    in_block = false;
+                    tree += indent + ")\n"; // إنهاء block
+                }
+
+                // عرض التوكن ضمن السياق
+                let currentIndent = indent + (in_block ? "    (instruction " : "    (declaration ");
+                tree += currentIndent + `[${token.type}] '${token.text}')\n`;
+            });
+            
+            if (!in_block) {
+                 tree += indent + ")\n"; // تأكد من إغلاق decls
+            }
+            
+            tree += ")"; // إغلاق program
+
+            return tree;
+        }
+
+        // ----------------------------------------------------------------------
+        // وظيفة التحليل الدلالي (Semantic Analysis Simulation)
+        // ----------------------------------------------------------------------
+        function runSemanticAnalyzer(tokens) {
+            let success = true;
+            let message = "✅ نجاح التحليل الدلالي: تم التحقق من البنية الأساسية.";
+            
+            // قواعد التحقق الدلالي البسيطة للمحاكاة:
+            
+            // 1. التحقق من بداية البرنامج:
+            if (tokens[0]?.type !== 'برنامج') {
+                 return { success: false, message: "❌ خطأ دلالي: يجب أن يبدأ البرنامج بـ 'برنامج'." };
+            }
+
+            // 2. التحقق من نهاية البرنامج:
+            if (tokens[tokens.length - 1]?.type !== 'DOT') {
+                 return { success: false, message: "❌ خطأ دلالي: يجب أن ينتهي البرنامج بـ (.)." };
+            }
+
+            // 3. التحقق من وجود نقطتين (COLON) لتعريف متغير:
+            const varKeywordIndex = tokens.findIndex(t => t.type === 'متغير');
+            if (varKeywordIndex !== -1) {
+                const colonIndex = tokens.findIndex((t, i) => i > varKeywordIndex && t.type === 'COLON');
+                if (colonIndex === -1) {
+                    return { success: false, message: "❌ خطأ دلالي: يجب استخدام (:) لتعريف نوع المتغير." };
+                }
+            }
+
+            // 4. التحقق من الاستخدام السليم لـ (اذا.. فان):
+             const ifKeywordIndex = tokens.findIndex(t => t.type === 'اذا');
+             if (ifKeywordIndex !== -1) {
+                const thenKeywordIndex = tokens.findIndex((t, i) => i > ifKeywordIndex && t.type === 'فان');
+                 if (thenKeywordIndex === -1) {
+                    return { success: false, message: "❌ خطأ دلالي: يجب أن تتبع كلمة 'اذا' بكلمة 'فان'." };
+                }
+            }
+
+
+            return { success, message };
+        }
+
+        // ----------------------------------------------------------------------
+        // وظيفة التحكم الرئيسية (Main Controller)
+        // ----------------------------------------------------------------------
+        function runCompiler() {
+            const code = document.getElementById('codeInput').value;
+            const semanticBox = document.getElementById('semanticResult');
+
+            // 1. Lexical Analysis (التحليل اللغوي)
+            const tokens = runLexer(code);
+            let lexerOutput = tokens.map(t => `[${t.line}:${t.column}] نوع: ${t.type} | نص: '${t.text}'`).join('\n');
+            document.getElementById('stageLexer').textContent = lexerOutput || "لم يتم العثور على أي توكنات.";
+            
+            // 2. Syntax Analysis (التحليل النحوي)
+            const parseTree = runParser(tokens);
+            document.getElementById('stageParser').textContent = parseTree;
+            
+            // 3. Semantic Analysis (التحليل الدلالي)
+            const semanticResult = runSemanticAnalyzer(tokens);
+            
+            semanticBox.textContent = semanticResult.message;
+            semanticBox.style.display = 'block';
+
+            if (semanticResult.success) {
+                semanticBox.className = 'mt-4 p-3 font-semibold rounded-lg text-center bg-green-900 border-green-700 text-green-300';
+            } else {
+                semanticBox.className = 'mt-4 p-3 font-semibold rounded-lg text-center bg-red-900 border-red-700 text-red-300';
+            }
+
+            // عرض نتيجة التحليل الدلالي أيضاً في التبويب الخاص به
+            document.getElementById('stageSemantic').textContent = semanticResult.message + '\n\n' + 
+                                                                  'ملاحظة: هذا ملخص مبسط للمحاكاة، المحلل الدلالي الفعلي (SemanticAnalyzer.py) سيقوم بفحص نطاقات المتغيرات وتطابق الأنواع.';
+
+            // التبديل إلى تبويب المحلل الدلالي بعد التنفيذ
+            showStage('semantic');
+        }
+
+        // ----------------------------------------------------------------------
+        // وظيفة إدارة التبويبات (Tabs Management)
+        // ----------------------------------------------------------------------
+        function showStage(stage) {
+            const contents = document.querySelectorAll('.stage-content');
+            const tabs = document.querySelectorAll('.tab');
+
+            contents.forEach(content => content.classList.add('hidden'));
+            tabs.forEach(tab => tab.classList.remove('active', 'bg-emerald-600', 'text-white'));
+            
+            // Show selected stage
+            document.getElementById(`stage${stage.charAt(0).toUpperCase() + stage.slice(1)}`).classList.remove('hidden');
+
+            // Activate selected tab
+            document.getElementById(`tab${stage.charAt(0).toUpperCase() + stage.slice(1)}`).classList.add('active', 'bg-emerald-600', 'text-white');
+            document.getElementById(`tab${stage.charAt(0).toUpperCase() + stage.slice(1)}`).classList.remove('bg-gray-700', 'hover:bg-gray-600', 'text-gray-300');
+        }
+
+        // تشغيل الوظيفة الافتراضية عند التحميل
+        window.onload = () => {
+             // إعداد التبويبة الأولى (Lexer) كنشطة
+             showStage('lexer');
+        };
+
+    </script>
+</body>
+</html>

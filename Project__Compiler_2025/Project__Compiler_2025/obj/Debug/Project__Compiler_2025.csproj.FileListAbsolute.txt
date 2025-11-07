@@ -1,0 +1,25 @@
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\bin\Debug\Project__Compiler_2025.exe.config
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\bin\Debug\Project__Compiler_2025.exe
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\bin\Debug\Project__Compiler_2025.pdb
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.csprojResolveAssemblyReference.cache
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.exe
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.pdb
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.Main_Interface.resources
+C:\Users\HP\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.csproj.GenerateResource.Cache
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\bin\Debug\Project__Compiler_2025.exe.config
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.exe
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.pdb
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\bin\Debug\Project__Compiler_2025.exe
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\bin\Debug\Project__Compiler_2025.pdb
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.csprojResolveAssemblyReference.cache
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.Main_Interface.resources
+H:\Documents\Visual Studio 2012\Projects\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.csproj.GenerateResource.Cache
+K:\Compiler\Project__Compiler_2025\Project__Compiler_2025\bin\Debug\Project__Compiler_2025.exe.config
+K:\Compiler\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.exe
+K:\Compiler\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.pdb
+K:\project_All\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.csproj.AssemblyReference.cache
+K:\project_All\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.Main_Interface.resources
+K:\project_All\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.csproj.GenerateResource.cache
+K:\project_All\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.csproj.CoreCompileInputs.cache
+K:\project_All\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.exe
+K:\project_All\Project__Compiler_2025\Project__Compiler_2025\obj\Debug\Project__Compiler_2025.pdb
