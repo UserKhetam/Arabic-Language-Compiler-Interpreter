@@ -1,0 +1,10 @@
+# Visual Studio files
+[Bb]in/
+[Oo]bj/
+*.pdb
+*.ilk
+*.suo
+*.user
+*.aps
+*.vs/
+*.*proj.user
